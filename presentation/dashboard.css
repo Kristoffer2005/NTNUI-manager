@@ -1,0 +1,158 @@
+.dashboard-panel.q-tab-panel {
+    padding: 4px 0 0;
+}
+
+.dashboard-hero {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 320px;
+    padding: clamp(24px, 4.6vw, 64px);
+    border-radius: 22px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #10291f;
+    color: #fff;
+}
+
+.dashboard-hero::before,
+.dashboard-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.dashboard-hero::before {
+    left: 40%;
+    background: url('./assets/dashboard-cover.jpg') center 62% / cover no-repeat;
+}
+
+.dashboard-hero::after {
+    background: linear-gradient(90deg, #10291f 28%, #10291ff5 41%, #10291f35 65%, #10291f0a);
+}
+
+.dashboard-hero-content {
+    gap: 14px;
+    max-width: min(610px, 100%);
+}
+
+.dashboard-title {
+    font-size: clamp(2.25rem, 5vw, 4.15rem);
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+
+.dashboard-next-step {
+    max-width: 40ch;
+    color: #e4eee6;
+    font-size: clamp(1rem, 1.55vw, 1.2rem);
+    line-height: 1.5;
+}
+
+.dashboard-next-button.q-btn {
+    margin-top: 6px;
+    padding-inline: 17px;
+    min-height: 44px;
+    border-radius: 9px;
+    background: #f4d655;
+    color: #17291c;
+    font-weight: 700;
+}
+
+.dashboard-section-title {
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.dashboard-progress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+    gap: 14px;
+}
+
+.dashboard-progress-card.q-card,
+.dashboard-season-card.q-card {
+    border-color: #d6e4da;
+    border-radius: 16px;
+    background: #fff;
+    padding: clamp(16px, 2vw, 22px);
+}
+
+.dashboard-progress-card.q-card {
+    gap: 14px;
+}
+
+.dashboard-card-icon.q-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #edf5ee;
+    color: #176045;
+    font-size: 20px;
+}
+
+.dashboard-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.dashboard-count,
+.dashboard-metric {
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+}
+
+.dashboard-count {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.dashboard-muted {
+    font-size: 0.875rem;
+    color: #4a6154;
+}
+
+.dashboard-season-card.q-card {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 30px;
+}
+
+.dashboard-season-metrics {
+    gap: 12px 34px;
+}
+
+.dashboard-metric {
+    font-size: 1.45rem;
+}
+
+.dashboard-season-controls {
+    gap: 6px;
+}
+
+@media (max-width: 640px) {
+    .dashboard-hero {
+        min-height: 290px;
+        align-items: flex-end;
+    }
+
+    .dashboard-hero::before {
+        left: 0;
+        background-position: center 78%;
+    }
+
+    .dashboard-hero::after {
+        background: linear-gradient(0deg, #10291ff7, #10291f96 65%, #10291f26),
+                    linear-gradient(90deg, #10291f90, transparent);
+    }
+}

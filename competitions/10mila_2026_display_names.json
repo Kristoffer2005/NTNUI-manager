@@ -1,0 +1,460 @@
+{
+  "year": 2026,
+  "sources": [
+    "https://www.livelox.com/Events/Show/184720/Tiomila-Tranas-Stafettligan-3-",
+    "https://www.epressi.com/tiedotteet/urheilu/kalevan-rasti-10milan-voittoon-ruotsissa.html",
+    "https://nydalen.idrett.no/orientering/2026/05/06/tiomila-2026-pallplass-og-klubbrekord/",
+    "https://www.orientering.se/utova-och-folj/nyheter/laget-infor-langa-dagen-pa-tiomila/",
+    "https://www.orientering.se/utova-och-folj/nyheter/laget-pa-tiomila-infor-langa-natten/",
+    "https://www.orientering.se/utova-och-folj/nyheter/dubbelt-finskt-i-tiomilas-herrklass/",
+    "https://www.sportsidioten.no/resultater/damkavlen-tiomila-2026/",
+    "https://www.sportsidioten.no/orientering/herrkavlen-tiomila-2026/"
+  ],
+  "relays": {
+    "women": {
+      "Stora Tuna": {
+        "1": "Anna Mårsell",
+        "2": "Maja Maxén",
+        "3": "Tove Alexandersson",
+        "4": "Ronja Hugg",
+        "5": "Nora Aldin",
+        "6": "Marie Olaussen",
+        "7": "Magdalena Olsson"
+      },
+      "OK Linne": {
+        "1": "Annick Meister",
+        "2": "Hilda Forsgren",
+        "3": "Pia Young Vik",
+        "4": "Hanne Vassend",
+        "5": "Susen Lösch",
+        "6": "Ida Øbro",
+        "7": "Johanna Ridefeldt"
+      },
+      "Nydalen SK": {
+        "1": "Emma Arnesen",
+        "2": "Kaja Winsnes Nordhagen",
+        "3": "Ane Dyrkorn",
+        "4": "Tone Lye",
+        "5": "Anne M Hausken Nordberg",
+        "6": "Victoria Hæstad Bjørnstad",
+        "7": "Idunn Haavengen"
+      },
+      "IFK Göteborg": {
+        "1": "Ingeborg Mosland",
+        "2": "Tilia Olsson",
+        "3": "Simona Aebersold",
+        "4": "Elisa Götsch Iversen",
+        "5": "Elin Svantesson",
+        "6": "Malin Agervig Kristiansson",
+        "7": "Sanna Fast"
+      },
+      "Kalevan Rasti": {
+        "1": "Marika Teini",
+        "2": "Siiri Silvennoinen",
+        "3": "Ida Haapala",
+        "4": "Miia Niittynen",
+        "5": "Cécile Calandry",
+        "6": "Elisa Mattila",
+        "7": "Sana Määkkäpüssï"
+      },
+      "Porsgrunn OL": {
+        "1": "Ingrid Aarhus Kinn",
+        "2": "Kari Aarhus Kinn",
+        "3": "Alexandra Wennerstrand",
+        "4": "Marika Nylund Ek",
+        "5": "Sara Mathisen",
+        "6": "Kristin Kornmo",
+        "7": "Kaja Holte Fjeldstad"
+      },
+      "Freidig": {
+        "1": "Maria Strømdal Wik",
+        "2": "Ine Bohnhorst Tegdan",
+        "3": "Annika Lund Eikrem",
+        "4": "Irene Snøfugl",
+        "5": "Alice Skovholt Bonnemaire",
+        "6": "Juni Hagelid Norheim",
+        "7": "Gro Eidsmo Sandstad"
+      },
+      "Ås-NMBU": {
+        "1": "Tyra Lilleholt Kraugerud",
+        "2": "Johanna Hunstad",
+        "3": "Linn M. Bjørnstad Waaler",
+        "4": "Beate Strand",
+        "5": "Maria Rorvik Haver",
+        "6": "Mari Fløtre Aarseth",
+        "7": "Bjørnhild Fjøsnes"
+      },
+      "Helsingin Suunnistajat": {
+        "1": "Milla Mattila",
+        "2": "Emilia Tala",
+        "3": "Tereza Smelikova",
+        "4": "Minja Nietula",
+        "5": "Niina Hulkkonen",
+        "6": "Johanna Hulkkonen",
+        "7": "Kannke Noorska"
+      },
+      "OK Ravinen": {
+        "1": "Amanda Granqvist",
+        "2": "Annie Forsberg",
+        "3": "Mairi Eades",
+        "4": "Signe Häggqvist",
+        "5": "Smilla Mogensen",
+        "6": "Ida Österberg",
+        "7": "Helena Bergman"
+      },
+      "Tyrving IL": {
+        "1": "Runa Fremstad",
+        "2": "Åsne Skram Trømborg",
+        "3": "Hedvig Valbjørn Gydesen",
+        "4": "Karoline Andersen",
+        "5": "Wilma Stopar",
+        "6": "Silje Egeberg",
+        "7": "Vibeke Telle-Hansen"
+      },
+      "Halden SK": {
+        "1": "Sigrid Schmitt Gran",
+        "2": "Hedda Raadal Bjørlo",
+        "3": "Ana Isabel Toledo Navarro",
+        "4": "Mina Akiko Johnsen",
+        "5": "Minna Wingstedt",
+        "6": "Dorja Salopek",
+        "7": "Frauke Scmidt Gran"
+      },
+      "Malungs OL Skogsmårdarna": {
+        "1": "Sara Delic",
+        "2": "Jana Peterova",
+        "3": "Markéta Hanušová",
+        "4": "Carolina Delgado",
+        "5": "Jennie Börjesson Eriksson",
+        "6": "Johanna Börjesson Eriksson",
+        "7": "Dora Delic"
+      },
+      "OK Denseln": {
+        "1": "Maria Terehova",
+        "2": "Linnea Ivarsson Claesdotter",
+        "3": "Yevheniia Veremeienko",
+        "4": "Lovisa Edstam",
+        "5": "Inna Ignatieva",
+        "6": "Emma Engström",
+        "7": "Systa Bo Läget"
+      },
+      "Kils OK": {
+        "1": "Sanna Skoog",
+        "2": "Anna Uller",
+        "3": "Sofia Holmgård",
+        "4": "Isa Clûnd Holm",
+        "5": "Lucia Olm",
+        "6": "Jonna Sandersson",
+        "7": "Evelin Daas"
+      },
+      "IKHP": {
+        "1": "Sara Granstedt",
+        "2": "Tilda Palm",
+        "3": "Isa Envall",
+        "4": "Tova Rangert",
+        "5": "Sophia Björnlinger",
+        "6": "Annika Simonsen",
+        "7": "Sandra Ling"
+      },
+      "Vang OL": {
+        "1": "Mari Stenberg",
+        "2": "Anne Frøisland",
+        "3": "Solveig Stenberg",
+        "4": "Mina Bleken Rud",
+        "5": "Maren Bleken Rud",
+        "6": "Tone Bleken Rud",
+        "7": "Sofie Johannsson"
+      },
+      "Sturla": {
+        "1": "Nina Klausen",
+        "2": "Morra til Marie",
+        "3": "Morra til Hedda",
+        "4": "Morra til Magnus",
+        "5": "Morra til Mathias",
+        "6": "Morra til Mina",
+        "7": "Morra til Martin"
+      },
+      "Wing OK": {
+        "1": "Guro Haaland",
+        "2": "Vilde Haaland",
+        "3": "Maia Ruano Strand",
+        "4": "Emma Imsland",
+        "5": "NPC fra Wing",
+        "6": "Hvem Bryr seg om WinG?",
+        "7": "Dama til Peter"
+      },
+      "Nidarøst OL": {
+        "1": "Maud Rite",
+        "2": "Ann Ahl",
+        "3": "Tisè Fant",
+        "4": "Lydia Nahlen",
+        "5": "Tess Tikkel",
+        "6": "Phi Theius",
+        "7": "Anita Cauke"
+      },
+      "Gävle OK": {
+        "1": "Sara Åbom",
+        "2": "My Moberg Offrell",
+        "3": "Pernilla Bergroth",
+        "4": "Svea Forsslund",
+        "5": "Hanna Jernberg",
+        "6": "Åsa Jernberg",
+        "7": "Ebba O2sson"
+      }
+    },
+    "men": {
+      "Stora Tuna": {
+        "1": "Hugo Claesson",
+        "2": "Henrik Petrisi",
+        "3": "Olle Kalered",
+        "4": "Ville Johansson",
+        "5": "Anton Forsberg",
+        "6": "Jesper Svensk",
+        "7": "Emil Svensk",
+        "8": "Joakim Svensk",
+        "9": "Viktor Svensk",
+        "10": "Henrik Johannesson"
+      },
+      "OK Linne": {
+        "1": "David Baumberger",
+        "2": "Miloš Nykodým",
+        "3": "Rassmus Andersson",
+        "4": "Anton Staland",
+        "5": "David Lingfors",
+        "6": "Rasmus Møller Jess",
+        "7": "Johan Höij",
+        "8": "Albin Ridefelt",
+        "9": "Lucas Basset",
+        "10": "Kornelius Kriszat-Løvfald"
+      },
+      "Nydalen SK": {
+        "1": "Alan Cherry",
+        "2": "Rasmus Rørholt Theisen",
+        "3": "Oskar Spets Storhov",
+        "4": "Jon Aukrust Osmoen",
+        "5": "Bojan Blumenstein",
+        "6": "Eirik Kamstrup Hovind",
+        "7": "Håvard Funkqvist Haga",
+        "8": "Hans Gjermundsson Urset",
+        "9": "Sander Arntzen",
+        "10": "Lukas Liland"
+      },
+      "IFK Göteborg": {
+        "1": "Linus Agervig Kristiansson",
+        "2": "Topias Arola",
+        "3": "Sebastian Daland",
+        "4": "Joshua Dudley",
+        "5": "Vegard Kittilsen",
+        "6": "Ludvig Ek",
+        "7": "Filip Ossiansson",
+        "8": "Odin Ek",
+        "9": "Gustav Runefors",
+        "10": "Quentin Moulet"
+      },
+      "Kalevan Rasti": {
+        "1": "Eero Sorsa",
+        "2": "Santeri Kirjavainen",
+        "3": "Ville Pasanen",
+        "4": "Samuel Heinonen",
+        "5": "Santeri Silvennoinen",
+        "6": "Daniel Bolehovský",
+        "7": "Maxime Rauturier",
+        "8": "Lauri Nenonen",
+        "9": "Tomas Krivda",
+        "10": "Miika Kirmula"
+      },
+      "Porsgrunn OL": {
+        "1": "Magne Wiig Mathisen",
+        "2": "Arvid Wennerstrand",
+        "3": "Thore Kornmo",
+        "4": "Magnus Aarhus Kinn",
+        "5": "Håkon Kornmo",
+        "6": "Knut Wiig Mathisen",
+        "7": "Uku-Laur Tali",
+        "8": "Knut Urdalen",
+        "9": "Sondre Kornmo",
+        "10": "Emil Omholt"
+      },
+      "Freidig": {
+        "1": "Alf Petter Lynum",
+        "2": "Mathias Leroyer",
+        "3": "Mattis Holt",
+        "4": "Kristoffer Strømdal Wik",
+        "5": "František Kolovský",
+        "6": "Tomas Henriksson",
+        "7": "Erlend Grønli",
+        "8": "Adrian Opheim",
+        "9": "Lars Owren",
+        "10": "Håkon Holstad"
+      },
+      "Ås-NMBU": {
+        "1": "Anders Haugskott",
+        "2": "Erlend Meen",
+        "3": "Dyre Meen",
+        "4": "Ivar Aukrust Osmoen",
+        "5": "Linus Olhans",
+        "6": "Per Henning Bjerva",
+        "7": "Gunnar Bjerva",
+        "8": "Simon Fjermestad Helgesen",
+        "9": "Trygve Børte Nomeland",
+        "10": "Kevin Rommetvedt"
+      },
+      "Helsingin Suunnistajat": {
+        "1": "Arttu Syrjäläinen",
+        "2": "Veli Kangas",
+        "3": "Olli Ojanaho",
+        "4": "Mathias Peter",
+        "5": "Einari Heinaro",
+        "6": "Jussi Raasakka",
+        "7": "Rasmus Töyrylä",
+        "8": "Mathieu Perrin",
+        "9": "Topi Syrjäläinen",
+        "10": "Tuomas Heikkilä"
+      },
+      "OK Ravinen": {
+        "1": "Max Österberg",
+        "2": "Ruari Cottier",
+        "3": "Hannes Mogensen",
+        "4": "Axel Olsson",
+        "5": "Niklas Carlsson",
+        "6": "Edvin Forsberg",
+        "7": "Emil Granqvist",
+        "8": "Erik Herne",
+        "9": "Axel Granqvist",
+        "10": "Gustav Bergman"
+      },
+      "Tyrving IL": {
+        "1": "Styrk Hundseid Kamsvåg",
+        "2": "Eric Börjeskog",
+        "3": "Dominic Müller",
+        "4": "Toby Scott",
+        "5": "Asbjørn Kaltoft",
+        "6": "Bjørn Fjeldbo Ekeberg",
+        "7": "Anders Tiltnes Brokstad",
+        "8": "Hans Petter Mathisen",
+        "9": "Anders Vestøl",
+        "10": "Benjamin Wey"
+      },
+      "Halden SK": {
+        "1": "Timo Tantanini",
+        "2": "Viktor Wassén",
+        "3": "Martin Roudný",
+        "4": "Håkon Raadal Bjørlo",
+        "5": "Niels Christian Hellerud",
+        "6": "Björn Cederberg",
+        "7": "Mats Nordbrøden",
+        "8": "Julien Vuitton",
+        "9": "Guilhem Elias",
+        "10": "Aaro Aho"
+      },
+      "Malungs OL Skogsmårdarna": {
+        "1": "Johan Nordlund",
+        "2": "Hugo Lillieström",
+        "3": "William Lind",
+        "4": "Adam Jonáš",
+        "5": "Oskar Sandberg",
+        "6": "Ludvig Åhlund",
+        "7": "Martin Hammarberg",
+        "8": "Martin Rohac",
+        "9": "Filip Wadsten",
+        "10": "Max Peter Bejmer"
+      },
+      "OK Denseln": {
+        "1": "Oscar Vångell",
+        "2": "Elis Peterson",
+        "3": "Timo Suter",
+        "4": "Tautvydas Rimkus",
+        "5": "Mathias Hallmén",
+        "6": "Erik Ivarsson Sandberg",
+        "7": "Oleksandr Starov",
+        "8": "August Mollén",
+        "9": "Antoine Becaert",
+        "10": "Quentin Andrieux"
+      },
+      "Kils OK": {
+        "1": "Henry Nordström",
+        "2": "Olof Skoglund",
+        "3": "Marcus Carlsson",
+        "4": "Viktor Skoog",
+        "5": "Jonas Andersson",
+        "6": "Anna Uller",
+        "7": "Joel Holmgård",
+        "8": "Jonas Uller",
+        "9": "Ludvig Eriksson",
+        "10": "Lukas Olm"
+      },
+      "IKHP": {
+        "1": "Emil Ling",
+        "2": "Filip Karlsson",
+        "3": "Jan Strycek",
+        "4": "Emil Björnlinger",
+        "5": "Joar Hertin",
+        "6": "Isak Eskilsson",
+        "7": "Erik Classon",
+        "8": "Viktor Gunnarsson",
+        "9": "Aleksei Alekseyonok",
+        "10": "Simon Harden"
+      },
+      "Vang OL": {
+        "1": "Morten Stenberg",
+        "2": "Vegard Ølstad Dalberg",
+        "3": "Aksel Carlsson",
+        "4": "Arnstein Dale",
+        "5": "Jan Ola Pedersen",
+        "6": "Eskil Frøisland",
+        "7": "Stein Arne Negård",
+        "8": "Kristian Urset",
+        "9": "Håkon Dåsnes",
+        "10": "Jan Åsmund Sætaberget"
+      },
+      "Sturla": {
+        "1": "Faren til Martin",
+        "2": "Faren til Magnus",
+        "3": "Faren til Ylva",
+        "4": "Faren til Hedda",
+        "5": "Faren til Mina",
+        "6": "Faren til Mathias",
+        "7": "Faren til Marie",
+        "8": "Broren til Martin",
+        "9": "Broren til Ylva",
+        "10": "Han andre broren til Martin"
+      },
+      "Wing OK": {
+        "1": "Lars Martin Hafstad",
+        "2": "Asbjørn Magnus Midtbø",
+        "3": "Agnar Renolen",
+        "4": "Ørn",
+        "5": "Falk",
+        "6": "Jérôme Soulard",
+        "7": "Vebjørn Bergh-Hansen",
+        "8": "Ravn",
+        "9": "Marius Staff",
+        "10": "Olav Remmen"
+      },
+      "Nidarøst OL": {
+        "1": "Ben Dover",
+        "2": "Steve Cook",
+        "3": "Rob Banks",
+        "4": "Willy Nickersen",
+        "5": "Sten Hård",
+        "6": "Mike Oxlong",
+        "7": "Eric Schjon",
+        "8": "Steinar Lem",
+        "9": "Mong Odinsson",
+        "10": "Hom Odinsson"
+      },
+      "Gävle OK": {
+        "1": "Felix Silver",
+        "2": "Leif Svensson",
+        "3": "Jakob Sjöberg",
+        "4": "Albin Sjöhed",
+        "5": "Patrik Svedberg",
+        "6": "Erik Sisell",
+        "7": "Neo Borg",
+        "8": "Lasse Jansson",
+        "9": "Alfred Liljeström",
+        "10": "Axel Hejdenberg"
+      }
+    }
+  }
+}

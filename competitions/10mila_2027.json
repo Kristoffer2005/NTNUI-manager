@@ -1,0 +1,547 @@
+{
+  "id": "10mila_2027",
+  "facts": {
+    "name": "10MILA 2027",
+    "location": "Västervik, Sverige",
+    "arena": "Horns gård",
+    "dates": "1.-2. mai 2027",
+    "year": 2027,
+    "map_scale": "1:10 000",
+    "contour_interval_m": 5,
+    "clock_origin": "2027-05-01T00:00:00+02:00",
+    "sunset": "2027-05-01T20:39:00+02:00",
+    "sunrise": "2027-05-02T04:58:00+02:00",
+    "source": "Tall og etapper fra brukerens gjengivelse av den foreløpige invitasjonen. Kan endres.",
+    "source_url": "https://tiomila.se/inbjudan-till-10mila-2027-ar-har/",
+    "fees_sek": [
+      {
+        "deadline": "2027-03-01",
+        "women": 4270,
+        "men": 6100
+      },
+      {
+        "deadline": "2027-04-04",
+        "women": 5340,
+        "men": 7625
+      },
+      {
+        "deadline": "2027-04-28",
+        "women": 6400,
+        "men": 9150
+      }
+    ]
+  },
+  "rules": {
+    "club": "NTNUI",
+    "cross_entry": {
+      "first": "women",
+      "second": "men",
+      "minimum_gap_seconds": 0
+    },
+    "requires_trials": 5,
+    "selection_revision": 2,
+    "category_notice": "Spillregel valgt av brukeren: dame kun i Damkavlen, herre kun i Herrekavlen."
+  },
+  "simulation": {
+    "notice": "Alle vekter, terrengverdier, motstandernivåer, gafling og klyngeløping er spilldesign, ikke offisielle tall. long brukes som utholdenhet.",
+    "skill_profiles": {
+      "mass_start": {
+        "running": 0.4,
+        "technique": 0.2,
+        "stability": 0.1,
+        "middle": 0.05,
+        "long": 0.05,
+        "relay": 0.12,
+        "pressure": 0.08
+      },
+      "night": {
+        "running": 0.2,
+        "technique": 0.26,
+        "stability": 0.12,
+        "night": 0.28,
+        "long": 0.06,
+        "relay": 0.04,
+        "pressure": 0.04
+      },
+      "night_long": {
+        "running": 0.24,
+        "technique": 0.2,
+        "stability": 0.1,
+        "night": 0.21,
+        "long": 0.2,
+        "pressure": 0.05
+      },
+      "day_long": {
+        "running": 0.32,
+        "technique": 0.25,
+        "stability": 0.1,
+        "long": 0.23,
+        "relay": 0.05,
+        "pressure": 0.05
+      },
+      "day_short": {
+        "running": 0.3,
+        "technique": 0.3,
+        "stability": 0.1,
+        "middle": 0.2,
+        "relay": 0.05,
+        "pressure": 0.05
+      },
+      "dawn": {
+        "running": 0.26,
+        "technique": 0.25,
+        "stability": 0.14,
+        "night": 0.1,
+        "middle": 0.15,
+        "relay": 0.05,
+        "pressure": 0.05
+      },
+      "anchor": {
+        "running": 0.24,
+        "technique": 0.22,
+        "stability": 0.12,
+        "long": 0.2,
+        "relay": 0.1,
+        "pressure": 0.12
+      }
+    },
+    "terrain_profiles": {
+      "open": {
+        "runnability": 0.9,
+        "technical": 0.65,
+        "visibility": 0.85,
+        "physical": 0.55,
+        "night": 0.0,
+        "coastal": 0.25,
+        "error_risk": 0.45
+      },
+      "dense_night": {
+        "runnability": 0.65,
+        "technical": 0.9,
+        "visibility": 0.35,
+        "physical": 0.65,
+        "night": 1.0,
+        "coastal": 0.45,
+        "error_risk": 0.85
+      },
+      "coastal_day": {
+        "runnability": 0.72,
+        "technical": 0.9,
+        "visibility": 0.65,
+        "physical": 0.85,
+        "night": 0.0,
+        "coastal": 0.95,
+        "error_risk": 0.7
+      },
+      "coastal_night": {
+        "runnability": 0.65,
+        "technical": 0.95,
+        "visibility": 0.4,
+        "physical": 0.9,
+        "night": 1.0,
+        "coastal": 0.95,
+        "error_risk": 0.9
+      },
+      "dawn": {
+        "runnability": 0.82,
+        "technical": 0.75,
+        "visibility": 0.6,
+        "physical": 0.6,
+        "night": 0.35,
+        "coastal": 0.55,
+        "error_risk": 0.6
+      }
+    },
+    "reference_ability": 80,
+    "ability_factor": 0.006,
+    "min_time_factor": 0.55,
+    "pack_window_seconds": 90,
+    "pack_pace_window_seconds": 150,
+    "pack_strength": 0.2,
+    "pack_max_fraction": 0.012,
+    "fork_variants": 3,
+    "major_error_base": 0.025,
+    "major_error_scale": 0.2,
+    "loss_min_seconds": 25,
+    "loss_max_seconds": 210,
+    "opponents": [
+      {
+        "name": "Stora Tuna",
+        "level": 87,
+        "tier": "Favoritt"
+      },
+      {
+        "name": "OK Linne",
+        "level": 86,
+        "tier": "Favoritt"
+      },
+      {
+        "name": "Nydalen SK",
+        "level": 84,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "IFK Göteborg",
+        "level": 83,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "Kalevan Rasti",
+        "level": 73,
+        "tier": "Middels"
+      },
+      {
+        "name": "Porsgrunn OL",
+        "level": 69,
+        "tier": "Middels"
+      },
+      {
+        "name": "Freidig",
+        "level": 63,
+        "tier": "Bredde"
+      },
+      {
+        "name": "Ås-NMBU",
+        "level": 58,
+        "tier": "Bredde"
+      },
+      {
+        "name": "Helsingin Suunnistajat",
+        "level": 85,
+        "tier": "Favoritt"
+      },
+      {
+        "name": "OK Ravinen",
+        "level": 84,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "Tyrving IL",
+        "level": 82,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "Halden SK",
+        "level": 80,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "Malungs OL Skogsmårdarna",
+        "level": 81,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "OK Denseln",
+        "level": 79,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "Kils OK",
+        "level": 76,
+        "tier": "Middels"
+      },
+      {
+        "name": "IKHP",
+        "level": 75,
+        "tier": "Middels"
+      },
+      {
+        "name": "Vang OL",
+        "level": 70,
+        "tier": "Middels"
+      },
+      {
+        "name": "Sturla",
+        "level": 67,
+        "tier": "Middels"
+      },
+      {
+        "name": "Wing OK",
+        "level": 64,
+        "tier": "Bredde"
+      },
+      {
+        "name": "Nidarøst OL",
+        "level": 60,
+        "tier": "Bredde"
+      },
+      {
+        "name": "Gävle OK",
+        "level": 78,
+        "tier": "Utfordrer"
+      }
+    ],
+    "dynamics": {
+      "version": 2,
+      "opponent_runner_spread": 8.0,
+      "opponent_skill_spread": 2.8,
+      "day_sigma_base": 1.5,
+      "day_sigma_instability": 0.06,
+      "exceptional_probability_base": 0.06,
+      "exceptional_probability_instability": 0.001,
+      "exceptional_min_points": 5.0,
+      "exceptional_max_points": 11.0,
+      "max_day_points": 16.0,
+      "mistake_risk_multiplier": 1.25,
+      "mistake_loss_multiplier": 1.2,
+      "comment_min_seconds": 45,
+      "comment_fraction": 0.025,
+      "specialties": {
+        "allround": {},
+        "physical": {
+          "running": 9,
+          "long": 7,
+          "technique": -5,
+          "night": -5,
+          "stability": -2
+        },
+        "technical": {
+          "technique": 9,
+          "stability": 6,
+          "running": -5,
+          "long": -3,
+          "sprint": -4
+        },
+        "night": {
+          "night": 12,
+          "technique": 4,
+          "running": -4,
+          "sprint": -6,
+          "middle": -3
+        },
+        "finisher": {
+          "pressure": 10,
+          "relay": 7,
+          "long": 5,
+          "sprint": -6,
+          "middle": -4,
+          "technique": -2
+        }
+      },
+      "opponent_team_spread": 4.5
+    }
+  },
+  "relays": {
+    "women": {
+      "id": "women",
+      "name": "Damkavlen",
+      "start": "2027-05-01T21:10:00+02:00",
+      "pursuit_at": "2027-05-02T05:45:00+02:00",
+      "expected_finish": "2027-05-02T09:17:00+02:00",
+      "eligible_categories": [
+        "dame"
+      ],
+      "legs": [
+        {
+          "number": 1,
+          "name": "Etappe 1",
+          "km": 6.7,
+          "minutes": 51,
+          "forked": true,
+          "light": "Natt",
+          "pursuit": false,
+          "profile": "night",
+          "terrain_profile": "dense_night"
+        },
+        {
+          "number": 2,
+          "name": "Etappe 2",
+          "km": 6.7,
+          "minutes": 51,
+          "forked": true,
+          "light": "Natt",
+          "pursuit": false,
+          "profile": "night",
+          "terrain_profile": "coastal_night"
+        },
+        {
+          "number": 3,
+          "name": "Etappe 3",
+          "km": 4.7,
+          "minutes": 42,
+          "forked": true,
+          "light": "Natt",
+          "pursuit": false,
+          "profile": "night",
+          "terrain_profile": "dense_night"
+        },
+        {
+          "number": 4,
+          "name": "Etappe 4",
+          "km": 11.0,
+          "minutes": 80,
+          "forked": false,
+          "light": "Dag",
+          "pursuit": true,
+          "profile": "day_long",
+          "terrain_profile": "coastal_day"
+        },
+        {
+          "number": 5,
+          "name": "Etappe 5",
+          "km": 7.5,
+          "minutes": 52,
+          "forked": true,
+          "light": "Dag",
+          "pursuit": false,
+          "profile": "day_long",
+          "terrain_profile": "open"
+        },
+        {
+          "number": 6,
+          "name": "Etappe 6",
+          "km": 5.5,
+          "minutes": 40,
+          "forked": true,
+          "light": "Dag",
+          "pursuit": false,
+          "profile": "day_short",
+          "terrain_profile": "open"
+        },
+        {
+          "number": 7,
+          "name": "Etappe 7",
+          "km": 8.5,
+          "minutes": 60,
+          "forked": true,
+          "light": "Dag",
+          "pursuit": false,
+          "profile": "anchor",
+          "terrain_profile": "coastal_day"
+        }
+      ],
+      "pursuit_model": {
+        "policy": "gap_preserving",
+        "status": "unresolved_official_procedure",
+        "notice": "Forenklet spillmodell: etappe 4 starter tidligst ved jaktstartklokken pluss tidligere tidsdifferanse til leder. Tidligere etappetider beholdes. Lag som kommer sent, venter ikke bakover i tid. Offisiell prosedyre er uavklart."
+      }
+    },
+    "men": {
+      "id": "men",
+      "name": "Herrekavlen",
+      "start": "2027-05-01T17:30:00+02:00",
+      "pursuit_at": "2027-05-01T23:00:00+02:00",
+      "expected_finish": "2027-05-02T05:54:00+02:00",
+      "eligible_categories": [
+        "herre"
+      ],
+      "legs": [
+        {
+          "number": 1,
+          "name": "Etappe 1",
+          "km": 10.2,
+          "minutes": 56,
+          "forked": true,
+          "light": "Dag",
+          "pursuit": false,
+          "profile": "mass_start",
+          "terrain_profile": "open"
+        },
+        {
+          "number": 2,
+          "name": "Etappe 2",
+          "km": 10.2,
+          "minutes": 56,
+          "forked": true,
+          "light": "Dag",
+          "pursuit": false,
+          "profile": "day_long",
+          "terrain_profile": "coastal_day"
+        },
+        {
+          "number": 3,
+          "name": "Etappe 3",
+          "km": 10.2,
+          "minutes": 56,
+          "forked": true,
+          "light": "Dag",
+          "pursuit": false,
+          "profile": "day_long",
+          "terrain_profile": "open"
+        },
+        {
+          "number": 4,
+          "name": "Etappe 4",
+          "km": 7.0,
+          "minutes": 43,
+          "forked": true,
+          "light": "Natt",
+          "pursuit": true,
+          "profile": "night",
+          "terrain_profile": "dense_night"
+        },
+        {
+          "number": 5,
+          "name": "Etappe 5",
+          "km": 7.0,
+          "minutes": 43,
+          "forked": true,
+          "light": "Natt",
+          "pursuit": false,
+          "profile": "night",
+          "terrain_profile": "dense_night"
+        },
+        {
+          "number": 6,
+          "name": "Etappe 6",
+          "km": 14.5,
+          "minutes": 90,
+          "forked": false,
+          "light": "Natt",
+          "pursuit": false,
+          "profile": "night_long",
+          "terrain_profile": "coastal_night"
+        },
+        {
+          "number": 7,
+          "name": "Etappe 7",
+          "km": 10.0,
+          "minutes": 62,
+          "forked": true,
+          "light": "Natt",
+          "pursuit": false,
+          "profile": "night_long",
+          "terrain_profile": "coastal_night"
+        },
+        {
+          "number": 8,
+          "name": "Etappe 8",
+          "km": 10.0,
+          "minutes": 62,
+          "forked": true,
+          "light": "Natt",
+          "pursuit": false,
+          "profile": "night",
+          "terrain_profile": "dense_night"
+        },
+        {
+          "number": 9,
+          "name": "Etappe 9",
+          "km": 7.4,
+          "minutes": 40,
+          "forked": true,
+          "light": "Gryning",
+          "pursuit": false,
+          "profile": "dawn",
+          "terrain_profile": "dawn"
+        },
+        {
+          "number": 10,
+          "name": "Etappe 10",
+          "km": 13.5,
+          "minutes": 74,
+          "forked": true,
+          "light": "Dag",
+          "pursuit": false,
+          "profile": "anchor",
+          "terrain_profile": "coastal_day"
+        }
+      ],
+      "pursuit_model": {
+        "policy": "gap_preserving",
+        "status": "unresolved_official_procedure",
+        "notice": "Forenklet spillmodell: etappe 4 starter tidligst ved jaktstartklokken pluss tidligere tidsdifferanse til leder. Tidligere etappetider beholdes. Lag som kommer sent, venter ikke bakover i tid. Offisiell prosedyre er uavklart."
+      }
+    }
+  }
+}

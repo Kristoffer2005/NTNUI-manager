@@ -1,0 +1,886 @@
+[
+  {
+    "id": "tired_legs",
+    "title": "Tunge bein",
+    "text": "{runner}, kjenner at siste konkurranse sitter i beina.",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "rest",
+        "label": "Gi en ekstra hviledag",
+        "result": "Hvilen gir mer overskudd.",
+        "effects": {
+          "fatigue": -12,
+          "form": -1
+        }
+      },
+      {
+        "id": "train",
+        "label": "Hold fast ved treningsplanen",
+        "result": "Treningen gir framgang, men koster krefter.",
+        "effects": {
+          "form": 4,
+          "fatigue": 18
+        }
+      }
+    ]
+  },
+  {
+    "id": "doubt",
+    "title": "Tvilen kommer",
+    "text": "{runner} grubler over egne prestasjoner.",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "talk",
+        "label": "Ta en rolig samtale",
+        "result": "Samtalen gir ny tro på egne ferdigheter.",
+        "effects": {
+          "confidence": 17,
+          "fatigue": -2
+        }
+      },
+      {
+        "id": "session",
+        "label": "Gjennomfør en ekstra teknikkøkt",
+        "result": "En god økt gir mestring og litt ekstra belastning.",
+        "effects": {
+          "confidence": 5,
+          "form": 1.8,
+          "fatigue": 9
+        }
+      }
+    ]
+  },
+  {
+    "id": "camp",
+    "title": "Invitasjon til treningshelg",
+    "text": "Stallen kan bli med på en ekstra treningshelg.",
+    "target": "team",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "join",
+        "label": "Bli med på samlingen",
+        "result": "Helgen gir god trening, men krever restitusjon.",
+        "effects": {
+          "form": 0.4,
+          "fatigue": 10,
+          "confidence": 0.3
+        }
+      },
+      {
+        "id": "home",
+        "label": "Velg en rolig helg hjemme",
+        "result": "Stallen møter neste uke med mer overskudd.",
+        "effects": {
+          "fatigue": -10,
+          "form": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "flow",
+    "title": "En god periode",
+    "text": "{runner} opplever flyt på trening og ønsker å satse ekstra.",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "push",
+        "label": "Utnytt den gode perioden",
+        "result": "Ekstra trening bygger form og belastning.",
+        "effects": {
+          "form": 2.5,
+          "fatigue": 22,
+          "confidence": 4
+        }
+      },
+      {
+        "id": "balance",
+        "label": "Behold en balansert plan",
+        "result": "Løperen beholder tryggheten og får hentet seg inn.",
+        "effects": {
+          "confidence": 9,
+          "fatigue": -14
+        }
+      }
+    ]
+  },
+  {
+    "id": "social",
+    "title": "En kveld med laget",
+    "text": "Stallen foreslår en sosial kveld mellom konkurransene.",
+    "target": "team",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "social",
+        "label": "Prioriter lagmiljøet",
+        "result": "Kvelden gir samhold og tro på prosjektet.",
+        "effects": {
+          "confidence": 6,
+          "fatigue": -3
+        }
+      },
+      {
+        "id": "practice",
+        "label": "Kombiner med en fellesøkt",
+        "result": "Fellesøkten gir både trening og lagfølelse.",
+        "effects": {
+          "confidence": 3,
+          "form": 0.6,
+          "fatigue": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "sleep",
+    "title": "Lite søvn",
+    "text": "{runner} har hatt noen netter med lite søvn.",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "adapt",
+        "label": "Tilpass treningen",
+        "result": "Et roligere opplegg gir rom for å hente seg inn.",
+        "effects": {
+          "fatigue": -20,
+          "form": -0.8
+        }
+      },
+      {
+        "id": "routine",
+        "label": "Behold planen og jobb med søvnrutinene",
+        "result": "Treningen gjennomføres, men overskuddet synker.",
+        "effects": {
+          "fatigue": 10,
+          "form": 2.3,
+          "confidence": -4
+        }
+      }
+    ]
+  },
+  {
+    "id": "night",
+    "title": "Mulighet for nattøkt",
+    "text": "Stallen får tilgang til et nytt terreng for en ekstra nattøkt.",
+    "target": "team",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "night",
+        "label": "Gjennomfør nattøkten",
+        "result": "Nytt terreng gir mestring, men en sen kveld.",
+        "effects": {
+          "form": 0.8,
+          "confidence": 4,
+          "fatigue": 7
+        }
+      },
+      {
+        "id": "recover",
+        "label": "Prioriter restitusjon",
+        "result": "Stallen får en kveld med god hvile.",
+        "effects": {
+          "fatigue": -7
+        }
+      }
+    ]
+  },
+  {
+    "id": "pressure",
+    "title": "Store forventninger",
+    "text": "{runner} merker forventningene før neste uttaksløp.",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "support",
+        "label": "Gi støtte uten resultatkrav",
+        "result": "Løperen kjenner seg tryggere.",
+        "effects": {
+          "confidence": 9,
+          "fatigue": -2
+        }
+      },
+      {
+        "id": "challenge",
+        "label": "Sett et ambisiøst mål",
+        "result": "Et tydelig mål skjerper formen, men øker usikkerheten.",
+        "effects": {
+          "form": 3.2,
+          "confidence": -10,
+          "fatigue": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "weather",
+    "title": "Uvær på treningsdagen",
+    "text": "Været gjør den planlagte fellesøkten krevende.",
+    "target": "team",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "inside",
+        "label": "Flytt økten innendørs",
+        "result": "Et kontrollert opplegg sparer krefter.",
+        "effects": {
+          "fatigue": -4,
+          "form": 0.3
+        }
+      },
+      {
+        "id": "outside",
+        "label": "Gjennomfør en kortere økt ute",
+        "result": "Stallen får en krevende mestringsopplevelse.",
+        "effects": {
+          "confidence": 5,
+          "form": 0.7,
+          "fatigue": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "feedback",
+    "title": "Ønske om tilbakemelding",
+    "text": "{runner} ber om hjelp til å finne trygghet før neste løp.",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "review",
+        "label": "Gå gjennom løpet sammen",
+        "result": "Gjennomgangen bygger selvtillit.",
+        "effects": {
+          "confidence": 15
+        }
+      },
+      {
+        "id": "test",
+        "label": "Prøv en ekstra konkurranselik økt",
+        "result": "En ekstra test gir form, men koster overskudd.",
+        "effects": {
+          "form": 3,
+          "confidence": 8,
+          "fatigue": 14
+        }
+      }
+    ]
+  },
+  {
+    "id": "recovery",
+    "title": "En ledig treningsdag",
+    "text": "Det åpner seg en dag uten andre forpliktelser for stallen.",
+    "target": "team",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "rest",
+        "label": "Legg inn full hvile",
+        "result": "Stallen får fylt på med overskudd.",
+        "effects": {
+          "fatigue": -6,
+          "form": -1
+        }
+      },
+      {
+        "id": "quality",
+        "label": "Bruk dagen til en kvalitetsøkt",
+        "result": "En god treningsdag bygger form.",
+        "effects": {
+          "form": 1.1,
+          "fatigue": 9
+        }
+      }
+    ]
+  },
+  {
+    "id": "motivation",
+    "title": "Ny motivasjon",
+    "text": "{runner} har fått ekstra motivasjon etter siste løp.",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "encourage",
+        "label": "Gi rom for en ekstra økt",
+        "result": "Motivasjonen gir treningsframgang og mer belastning.",
+        "effects": {
+          "form": 5,
+          "confidence": 4,
+          "fatigue": 19
+        }
+      },
+      {
+        "id": "steady",
+        "label": "Hold igjen og bygg trygghet",
+        "result": "Løperen beholder overskuddet og troen på planen.",
+        "effects": {
+          "confidence": 8,
+          "fatigue": -13
+        }
+      }
+    ]
+  },
+  {
+    "id": "training_pair",
+    "title": "Nytt forhold!",
+    "text": "{runner1} og {runner2} har inngått i et nytt forhold, hva gjør du med forholdet?",
+    "target": "pair",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "quality",
+        "label": "Gi dem en felles kvalitetsøkt",
+        "result": "LOVEBOOST! Begge får bra treningsutbytte ;) og mestring, men også mer belastning.",
+        "effects": {
+          "form": 6,
+          "confidence": 25,
+          "fatigue": 5
+        }
+      },
+      {
+        "id": "easy",
+        "label": "Prøv å splitte dem",
+        "result": "Du er kjip ass, skikkelig dusteteit av deg. Nå er det lock-in season!",
+        "effects": {
+          "form": 3,
+          "confidence": -25
+        }
+      }
+    ]
+  },
+  {
+    "id": "rune",
+    "title": "Såpass ja! <3",
+    "text": "Runes o-utstyr vil inngå et privat sponsorat med {runner1} og {runner2}!",
+    "target": "pair",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "rune_kompass",
+        "label": "Gi løperne kompass som aldri får boble",
+        "result": "Selvsikkerheten er gjennom skyene! Nå kam man vel ikke bomme",
+        "effects": {
+          "confidence": 5,
+          "technique": 10
+        }
+      },
+      {
+        "id": "rune_sko",
+        "label": "Gi løperne o-sko med dobbel karbonplate og 40mm drop",
+        "result": "Fyttigrisehælvette å fort det går i svinga nå!",
+        "effects": {
+          "running": 12
+        }
+      }
+    ]
+  },
+  {
+    "id": "suno",
+    "title": "Sun-o vil ha tilbake samarbeidet!",
+    "text": "Ved å inngå en ny avtale vil klubben ha nok penger til å dra på bonussamling i Marokko, men deet vil sannsynligvis svikte klubbens gode rennomé",
+    "target": "team",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "suno_ja",
+        "label": "$$$ Inngå avtalen igjen $$$",
+        "result": "Samlingen er en suksess! Mange løpere spisser formen, men var det verdt det? Å svikte alle NTNUIs fans over hele kloden! For en skarve samling??? Armfeldt vrir seg i graven!",
+        "effects": {
+          "fatigue": 10,
+          "form": 4
+        }
+      },
+      {
+        "id": "suno_nei",
+        "label": "Neitakk Sun-O!",
+        "result": "Puh! Klubbens rykte forblir uskadd. Det var da enda godt at du har æren og ryktet til NTNUI i behold. selvsikkerheten økes",
+        "effects": {
+          "confidence": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "reven",
+    "title": "Rev?",
+    "text": "{runner} er på engentrening i et tio-relevant terreng i Sverige og legger merke til noe som kan ligne en rev!",
+    "target": "runner",
+    "weight": 2,
+    "choices": [
+      {
+        "id": "rev_1",
+        "label": "???",
+        "result": "Det er en Nattrev!!! (nattskillz øker)",
+        "effects": {
+          "night": 10
+
+        }
+      },
+      {
+        "id": "rev_2",
+        "label": "???",
+        "result": "Ånei! det var den Kurdiske reven! løperen blir skudd i foten men kommer seg unna i siste liten!",
+        "effects": {
+          "form": -25
+        }
+      },
+      {
+        "id": "rev_3",
+        "label": "???",
+        "result": "Det var ikke bare en rev, men to! De synger en litt for fengende sang som løperen tenker i sitt stille sinn at virkelig kunne slått an i USA",
+        "effects": {
+          "confidence": 10
+        }
+      },
+      {
+        "id": "rev_4",
+        "label": "???",
+        "result": "Wallah! Det var Azagrans rev sjofer! Han blir litt sint, men også lowkey gæssed og spør heller om å dele revet med en bror",
+        "effects": {
+          "fatigue": -100
+        }
+      }
+    ]
+  },
+  {
+    "id": "servelat",
+    "title": "Tidenes tabbe!",
+    "text": "{runner} har vært på butikken for å handle inn til fellesfrokost, men kom til skade for å kjøpe servelat når det stod skinke på handlelista!",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "servelat_1",
+        "label": "Kast servelaten i søpla",
+        "result": "Ja huff. Dette var nok det eneste alternativet. Altså matsvinn ække bra, men det får da også være grenser for hva en person skal lide seg gjennom",
+        "effects": {
+          "confidence": 10
+        }
+      },
+      {
+        "id": "servelat_2",
+        "label": "Spis den allikavel",
+        "result": "Æsj, skulle ønske det var skinke. -Alle hybelkameratene",
+        "effects": {
+          "confidence": -8
+        }
+      }
+    ]
+  },
+  {
+    "id": "underslag",
+    "title": "Underslag!",
+    "text": "Daniel Skår har mikset og trikset litt med økonomien til ogruppa og frigjort midler. {runner} ber derfor om elitestipend",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "underslag_ja",
+        "label": "Gi elitestipend",
+        "result": "Løperen får bedret økonomisk situasjon og tar seg råd til en ny M-tige lykt, på bekostning av at NTNUI Speedcubing får null støtte til sin NM-reise i år",
+        "effects": {
+          "night":4
+        }
+      },
+      {
+        "id": "underslag_nei",
+        "label": "Nei, det kommer til å gå utover de andre NTNUI-gruppene",
+        "result": "NTNUI Rumpeldunk får kjøpt seg nye sopelimer i år også. Skamme seg Daniel Skår!",
+        "effects": {
+          "confidence": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "kitchen_breakfast",
+    "title": "Fellesfrokost",
+    "text": "{kitchen} vil samle gjengen til frokost før helgens trening. Hva skal de gjøre?",
+    "target": "kitchen",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "rest",
+        "label": "Ta en rolig frokost",
+        "result": "{kitchen} får en rolig start på dagen.",
+        "effects": {
+          "fatigue": -4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "train",
+        "label": "Kombiner frokosten med en fellesøkt",
+        "result": "{kitchen} får en god treningsøkt og kjenner det i beina.",
+        "effects": {
+          "form": 6,
+          "fatigue": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "trail_katastrofe",
+    "title": "Fjelløping",
+    "text": "{kitchen} vil samle gjengen å dra på skyrunning får de lov?",
+    "target": "kitchen",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "uaktuelt",
+        "label": "For noe tull, vi driver tross alt med orientering",
+        "result": "{kitchen} får heller trent relevant.",
+        "effects": {
+          "fatigue": -10,
+          "technique": 5
+          
+        }
+      },
+      {
+        "id": "Selvfølgelig",
+        "label": "Kjør på, løping i fjell er bra for kropp og sjel",
+        "result": "{kitchen} får det ordentlig tungt, var gøy da, men var det virkelig verdt det?",
+        "effects": {
+          "form": 3,
+          "fatigue": 25,
+          "confidence": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_dag_misnøye",
+    "title": "Misnøye med kåringer",
+    "text": "{kitchen} er bitre etter å ikke ha vunnet årets o-dag-tema på o-ball, selv om de åpenbart ikke fortjente den.",
+    "target": "kitchen",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "detblenej",
+        "label": "Gi de prisen fordi du vil at de skal stoppe grine",
+        "result": "{kitchen} får en selvtillitsboost, men for noen jævla sytekopper",
+        "effects": {
+          "confidence": 6
+          
+        }
+      },
+      {
+        "id": "detbleja",
+        "label": "Nekt å gi bort prisen, alle vet det var Obama som var best!",
+        "result": "{kitchen} får en realitetssjekk, ingen statboost på dem haha :)",
+        "effects": {"confidence": 0}
+      }
+    ]
+  },
+  {
+    "id": "dritta_paa_korni",
+    "title": "Dritta på Corny",
+    "text": "{kitchen} har fått en invitasjon til bonus-samling med Lithe Vilse i Linköping",
+    "target": "kitchen",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "horny",
+        "label": "Jag är så jävla horny",
+        "result": "{kitchen} får boost i løypa av å høre sangen i hodet sitt gjennom hele økta",
+        "effects": {
+          "confidence": 10
+          
+        }
+      },
+      {
+        "id": "fullpaaparty",
+        "label": "Jag er full när jag er på party",
+        "result": "{kitchen} kan jo ikke teksten til høstens absolutt største banger, skuffende...",
+        "effects": {
+          "fatigue": 15
+        }
+      }
+    ]
+  },
+  {
+    "id": "durian",
+    "title": "Durianoddsen",
+    "text": "{kitchen} har fått durian gnidd inn på alle skapdører i kollektivet da de ikke var tilstrekkelig mye med på ogruppas aktiviteter i høst. Hva gjør du?",
+    "target": "kitchen",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "ta_igjen",
+        "label": "Gi tilbake durian til 3.Post",
+        "result": "Det var jammen fortjent, det er rigga at 3.Post ikke kan få durian selv! Formøkning på hele kjøkkenet.",
+        "effects": {
+          "form": 4
+          
+        }
+      },
+      {
+        "id": "Locke_In",
+        "label": "Be kjøkkenet Locke in",
+        "result": "{kitchen} locker inn og tar ansvar for å gjøre masse dugnad i ogruppa. O-stats øker",
+        "effects": {
+          "technique": 3,
+          "night": 1
+        }
+      }
+    ]
+  },
+ {
+    "id": "littformye",
+    "title": "Bankettabbe",
+    "text": "{runner} har drukket alt for mye på bankett og klarer ikke ta vare på seg selv.",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "baerhjem",
+        "label": "Bær hjem",
+        "result": "Løperen får en tidlig kveld og overlever.",
+        "effects": {
+          "confidence": -3,
+          "fatigue": -10
+        }
+      },
+      {
+        "id": "karakter",
+        "label": "Dette fikser man selv, sånn man blir sterk",
+        "result": "En knallhard kveld. Dette er karakterbyggende, men var kanskje ikke helt sunt.",
+        "effects": {
+          "form": -2,
+          "confidence": 15,
+          "fatigue": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "project_x",
+    "title": "Trøbbel i prosjekt-X!",
+    "text": "{runner} prøver en rull-o-økt med fellesstart sammen med prosjekt-X og holder på å slå en gammel traver på økta! Skal {runner} gå for en skikkelig spurt, tross veldig dårlig teknikk?",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "sprint",
+        "label": "Ja",
+        "result": "{runner} vinner spurten og tryner noe så vakent idet mållinja krysses. Det gir et skikkelig asfalteksem! Hadde man bare holdt seg til ordentlig orientering!",
+        "effects": {
+          "fatigue": 10,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "hold_back",
+        "label": "Nei",
+        "result": "{runner} innser at de rulleskitekniske evnene ikke legger et godt nok grunnlag for en spurt og velger derfor å avstå fra spurtkonkurransen. Midt i denne tankerekken setter en stein seg fast i forhjulet på høyre ski og {runner} tryner dermed noe så vakent! Hadde man bare holdt seg til ordentlig orientering!",
+        "effects": {
+          "fatigue": 6,
+          "confidence":-1
+        }
+      }
+    ]
+  },
+  {
+    "id": "wild_driving",
+    "title": "Villmannskjøring!",
+    "text": "{runner1} og {runner2} sitter på med Nils Tveite til økt. De merker at det går litt fort i svingene og at hjula glipper litt i de krappeste svingene. Hva sier de?",
+    "target": "pair",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "slow_down",
+        "label": "Ro ned farta litt",
+        "result": "Løperne kommer fram til økt litt seinere enn de andre og må ta dem igjen. Økta går veldig bra med løping i overfart!",
+        "effects": {
+          "form": 2
+        }
+      },
+      {
+        "id": "drift",
+        "label": "Utfordre Nils til å sladde i svingene",
+        "result": "Som en ekte rallysjåfør tar O’store leder noen scandiflicker i svingene. Bilen ligger sidelengs gjennom svingene, men holder seg på veien. Nils får en kjempestor aura-boost.",
+        "effects": {
+          "confidence": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "nm_sprint",
+    "title": "Satsing til NM-sprint",
+    "text": "{runner1} og {runner2} har veldig lyst til å satse mot NM-sprint, som finner sted rett før Tiomila. Løperne vil bli bedre til å løpe, men får dårligere teknikk. Er det greit?",
+    "target": "pair",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "approve",
+        "label": "Ja",
+        "result": "Løperne legger inn innsatsen. Løpsstyrken øker og o-teknikken går ned.",
+        "effects": {
+          "running": 6,
+          "sprint": 5,
+          "technique": -2
+        }
+      },
+      {
+        "id": "decline",
+        "label": "Nei",
+        "result": "Du avslår. Makan til useriøse utøvere! O-teknikken øker litt.",
+        "effects": {
+          "technique": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "armfeldt",
+    "title": "En gammel kjenning!",
+    "text": "Armfeldt vil gå over fjellet med {kitchen}. Lar du {kitchen} bli med?",
+    "target": "kitchen",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "join",
+        "label": "Ja",
+        "result": "Det blir en meget kald, men god treningshelg. Armfeldt hadde heldigvis med rasjoner og telt til å holde gjengen i live over fjellet. Kompasskurs fra Trondheim til Sverige viser seg også å være en god o-teknisk utfordring! O-teknikken og løpsstyrken øker.",
+        "effects": {
+          "technique": 3,
+          "running": 3,
+          "fatigue": 5
+        }
+      },
+      {
+        "id": "decline",
+        "label": "Nei",
+        "result": "Ingen sier noe imot Armfeldt! {kitchen} blir med på en meget kald, men god treningshelg. Armfeldt hadde heldigvis med rasjoner og telt til å holde gjengen i live over fjellet. Kompasskurs fra Trondheim til Sverige viser seg også å være en god o-teknisk utfordring! O-teknikken og løpsstyrken øker.",
+        "effects": {
+          "technique": 3,
+          "running": 3,
+          "fatigue":5
+        }
+      }
+    ]
+  },
+  {
+    "id": "harepest",
+    "title": "Harepest!",
+    "text": "En deltaker på den forrige samlinga har testet positivt for harepest! Vil du innføre treningsstopp i en uke for alle deltakerne?",
+    "target": "team",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "pause",
+        "label": "Ja",
+        "result": "Det var bra du stoppa det som potensielt kunne vært Norges nest største utbrudd av harepest i moderne tid. Hele stallen får hentet seg inn.",
+        "effects": {
+          "fatigue": -12
+        }
+      },
+      {
+        "id": "train",
+        "label": "Nei",
+        "result": "Alle trener frem til de blir syke, noe alle så komme. O-teknikken øker, men belastningen blir mye høyere.",
+        "effects": {
+          "technique": 2,
+          "fatigue": 45
+        }
+      }
+    ]
+  },
+  {
+    "id": "headlamp_shortage",
+    "title": "Lyktutilstrekkelighet!",
+    "text": "Etter at Tiomila økte antallet nattetapper, har NTNUI ikke lenger nok M-Tiger-lykter. Hva gjør du?",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "ledx",
+        "label": "La {runner} løpe med en LedX-lykt i toppklasse",
+        "result": "Økonomisjefen, som har jobbet og slitt for å lande avtalen, blir litt sur, men ingenting skummelt skjer ellers.",
+        "effects": {
+          "night": 1
+        }
+      },
+      {
+        "id": "spare",
+        "label": "Gi {runner} en M-Tiger-reservelykt",
+        "result": "Det blir litt vanskeligere å se på natta. Å løpe med liten lykt har aldri stoppet Frisch fra å levere gode nattprestasjoner, så hvorfor skal det endre {runner} sine egenskaper? Nattegenskapene til {runner} senkes litt.",
+        "effects": {
+          "night": -4
+        }
+      }
+    ]
+  },
+  {
+    "id": "motivation_slump",
+    "title": "Motivasjonsmangel!",
+    "text": "{runner} trener i mengder, men føler ingen stor forbedring. Har du noen vise ord for å øke motivasjonen?",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "local_race",
+        "label": "Løp lokalløp i hjemkommunen",
+        "result": "Seiern er enkel og komplett. Selvtilliten får en skikkelig boost!",
+        "effects": {
+          "confidence": 12
+        }
+      },
+      {
+        "id": "train_more",
+        "label": "Øk treningsmengden ytterligere",
+        "result": "Åneii åneii åneiii, {runner} ender opp med å løpe på ellipse for å øke treningstimene uten mer belastning. Dette fører til at løperen aldri mer kan løpe 20 km i uka. Løpsstyrken går kraftig ned.",
+        "effects": {
+          "running": -8
+        }
+      },
+      {
+        "id": "tiomila_bus",
+        "label": "Minn {runner} på at Tiobussen snart skjer",
+        "result": "Motivasjonen er i taket, akkurat som tigern på hagan. Selvtilliten øker.",
+        "effects": {
+          "confidence": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "linjeforening",
+    "title": "{runner} er invitert på fest med linjeforeningnen!",
+    "text": "{runner} blir invitert av noen venner fra klassen til fast med linjeforeningen. Lar du du {runner} bli med?",
+    "target": "runner",
+    "weight": 1,
+    "choices": [
+      {
+        "id": "Dra",
+        "label": "Ja",
+        "result": "{runner} drar på festen, og etter en innholdsfattig kveld ender opp med å gå hjem fra Solsiden",
+        "effects": {
+          "fatigue": 10,
+          "running": -3
+        }
+      },
+      {
+        "id": "Bli_hjemme",
+        "label": "Nei",
+        "result": "{runner} Velger å ta en rolig kveld, tar en hyggelig fellesmiddag med kjøkkenet og en god natts søvn",
+        "effects": {
+          "confidence":1
+        }
+      }
+    ]
+  }
+]
+

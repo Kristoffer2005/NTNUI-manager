@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Trynefaktorløpet",
+    "terrain": "sprint",
+    "minutes": 16,
+    "km": 3
+  },
+  {
+    "name": "Armfeldtsferden",
+    "terrain": "middle",
+    "minutes": 50,
+    "km": 5
+  },
+  {
+    "name": "Huldertrampen",
+    "terrain": "long",
+    "minutes": 120,
+    "km": 17
+  },
+  {
+    "name": "Vinterjukola #14 skrekkebekk",
+    "terrain": "night",
+    "minutes": 60,
+    "km": 8
+  },
+  {
+    "name": "Overprestasjonsløpet",
+    "terrain": "middle",
+    "minutes": 50,
+    "km": 7
+  }
+]
