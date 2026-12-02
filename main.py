@@ -18,13 +18,16 @@ from presentation.navigation import next_step
 from presentation.freidig import render_freidig
 from engine.freidig import prepare_freidig_incident, simulate_freidig_stage
 
-presentation_directory = Path(__file__).resolve().parent / 'presentation'
+project_directory = Path(__file__).resolve().parent
+presentation_directory = project_directory / 'presentation'
+is_render = os.environ.get('RENDER') == 'true'
+private_roster_path = Path('/etc/secrets/runners.xlsx.b64') if is_render else None
 app.add_static_file(url_path='/assets/dashboard-cover.jpg',
                     local_file=presentation_directory / 'assets' / 'dashboard-cover.jpg')
 solo_lead_gif = app.add_static_file(url_path='/assets/NilsTveiteGif.gif',
                                     local_file=presentation_directory / 'assets' / 'NilsTveiteGif.gif')
 
-data_directory = Path(os.environ.get('NTNUI_DATA_DIR', Path(__file__).parent / 'data'))
+data_directory = Path(os.environ.get('NTNUI_DATA_DIR', project_directory / 'data'))
 database = Store(data_directory / 'game.sqlite3')
 storage_secret = database.get('storage_secret')
 if storage_secret is None:
@@ -36,7 +39,7 @@ if storage_secret is None:
 def index():
     # NiceGUI's signed cookie identifies the browser, never a URL parameter.
     try:
-        store = PlayerStore(database, app.storage.browser['id'])
+        store = PlayerStore(database, app.storage.browser['id'], private_roster_path=private_roster_path)
     except ValueError as error:
         ui.label('Startdatasettet kunne ikke leses. Rett Excel-filen og last siden på nytt.')
         ui.label(str(error))
@@ -190,4 +193,10 @@ def index():
 
 
 if __name__ == '__main__':
-    ui.run(title='NTNUI Orientering Manager', host='127.0.0.1', port=8080, reload=False, storage_secret=storage_secret)
+    ui.run(
+        title='NTNUI Orientering Manager',
+        host='0.0.0.0' if is_render else '127.0.0.1',
+        port=int(os.environ.get('PORT', '10000')) if is_render else 8080,
+        reload=False,
+        storage_secret=storage_secret,
+    )

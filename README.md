@@ -16,6 +16,28 @@ Spill uttaksløpene, vurder resultatene og ta ut lag manuelt til 10MILA. Neste h
 
 10MILA-etappene og simuleringsinnstillingene konfigureres i `competitions/10mila_2027.json`. Endringer brukes fra neste sesong. Eksempeldataene bruker fiktive løpere og motstandere.
 
+## Kjør på Render
+
+Velg **New → Blueprint** i Render og koble til dette GitHub-repoet.
+`render.yaml` oppretter en Python-webtjeneste på gratisplanen. Hvis du
+allerede har opprettet tjenesten manuelt, bruk `pip install -r requirements.txt`
+som build-kommando og `python main.py` som startkommando. Render kjører
+spillet på sin server og gir tjenesten en egen nettadresse.
+
+På Render opprettes SQLite-databasen ved oppstart. Du kan bruke en privat
+Excel-fil ved å legge filens Base64-innhold inn som en **Secret File** med
+navnet `runners.xlsx.b64` under **Environment** i Render. Spillet leser
+filen ved nye spill og nullstilling. En `runners.xlsx` i tjenestens
+datamappe har forrang. De innebygde fiktive løperne brukes som standard.
+[Render om private konfigurasjonsfiler](https://render.com/docs/configure-environment-variables#secret-files)
+
+Gratisplanen egner seg til testing. Render kan slette SQLite-lagringen ved
+oppdatering, omstart eller hvilemodus. For å beholde lagringene på Render,
+bruk en betalt webtjeneste med en persistent disk montert på `/var/data`
+og sett `NTNUI_DATA_DIR=/var/data` i tjenestens miljøinnstillinger.
+[Render om gratisplanen](https://render.com/docs/free) ·
+[Render om persistent disk](https://render.com/docs/disks)
+
 ## Jupyter / spillmotor
 
 Kjør notebook fra prosjektmappen eller legg mappen til Python sin søkesti. Motoren importerer ikke NiceGUI og bruker bare standardbiblioteket:
@@ -52,7 +74,7 @@ Trykk **Spill på nytt** på Dashboard for en ny gjennomspilling med ny tilfeldi
 
 Rediger `data/runners.xlsx` i Excel. Arket **Runners** har en løper per rad; arket **Veiledning** forklarer kolonnene. Behold kolonnenavnene. `id` og `name` er påkrevd, andre tomme felt bruker modellens standardverdier. Bruk unike ID-er, fiktive løpere og tall mellom 0 og 100 for ferdigheter. `active` kan være TRUE/FALSE eller ja/nei. Formler støttes ikke.
 
-Lagre og lukk filen. Nye spillere og **Nullstill mitt spill** leser filen på nytt uten serveromstart. Eksisterende lagringer endres ikke automatisk. Importen valideres før spillet opprettes eller nullstilles; feil viser radnummer, og en mislykket nullstilling beholder det gamle spillet. Mangler filen, brukes de innebygde eksempeldataene. Inkluder Excel-filen når spillet publiseres på en server.
+Lagre og lukk filen. Nye spillere og **Nullstill mitt spill** leser filen på nytt uten serveromstart. Eksisterende lagringer endres ikke automatisk. Importen valideres før spillet opprettes eller nullstilles; feil viser radnummer, og en mislykket nullstilling beholder det gamle spillet. Mangler filen, brukes de innebygde eksempeldataene. På Render kan startdatasettet settes som en privat fil.
 
 For Jupyter: `from engine.excel import read_roster_excel; roster = read_roster_excel("data/runners.xlsx")`.
 

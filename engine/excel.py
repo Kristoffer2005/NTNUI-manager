@@ -1,5 +1,8 @@
 """Excel input for the shared starting roster, independent of NiceGUI."""
+from base64 import b64decode
+from binascii import Error as Base64Error
 from dataclasses import asdict
+from io import BytesIO
 from pathlib import Path
 from zipfile import BadZipFile
 
@@ -20,7 +23,8 @@ def read_roster_excel(path):
     try:
         book = load_workbook(path, read_only=True, data_only=False)
     except (OSError, BadZipFile, InvalidFileException, ValueError) as error:
-        raise ValueError(f'Kan ikke lese Excel-filen {Path(path).name}: {error}') from error
+        filename = 'runners.xlsx' if isinstance(path, BytesIO) else Path(path).name
+        raise ValueError(f'Kan ikke lese Excel-filen {filename}: {error}') from error
     try:
         if 'Runners' not in book.sheetnames:
             raise ValueError('Excel-filen mangler arket Runners.')
@@ -82,10 +86,19 @@ def read_roster_excel(path):
         book.close()
 
 
-def starting_roster(directory):
-    """Read shared Excel on each new/reset game; missing file uses examples."""
+def starting_roster(directory, private_roster_path=None):
+    """Prefer the local workbook, then a Base64-encoded Render secret file."""
     path = Path(directory) / 'runners.xlsx'
-    return read_roster_excel(path) if path.exists() else examples()
+    if path.exists():
+        return read_roster_excel(path)
+    if private_roster_path is None or not private_roster_path.exists():
+        return examples()
+    try:
+        workbook_data = b64decode(private_roster_path.read_bytes().strip(), validate=True)
+    except (OSError, Base64Error) as error:
+        raise ValueError('Kunne ikke lese den private løperfila på Render.') from error
+    with BytesIO(workbook_data) as workbook:
+        return read_roster_excel(workbook)
 
 
 def create_roster_template(path):

@@ -1,3 +1,4 @@
+from base64 import b64encode
 from pathlib import Path
 import tempfile
 import unittest
@@ -59,6 +60,26 @@ class ExcelTests(unittest.TestCase):
             path.write_bytes(b'not an xlsx file')
             with self.assertRaisesRegex(ValueError, 'Kan ikke lese'):
                 read_roster_excel(path)
+
+    def test_server_can_seed_from_private_workbook(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            workbook = root / 'source.xlsx'
+            self.write(workbook, [['id', 'name'], ['private', 'Fiktiv privat løper']])
+            secret = root / 'runners.xlsx.b64'
+            secret.write_bytes(b64encode(workbook.read_bytes()))
+            database = Store(root / 'game.sqlite3')
+            player = PlayerStore(database, 'first', private_roster_path=secret)
+            self.assertEqual(player.get('roster'), read_roster_excel(workbook))
+
+            secret.write_bytes(b'invalid!')
+            with self.assertRaisesRegex(ValueError, 'private løperfila'):
+                player.reset()
+            self.assertEqual(player.get('roster'), read_roster_excel(workbook))
+
+            self.write(root / 'runners.xlsx', [['id', 'name'], ['local', 'Fiktiv lokal løper']])
+            player.reset()
+            self.assertEqual(player.get('roster')[0]['name'], 'Fiktiv lokal løper')
 
     def test_shared_source_snapshots_reset_and_failed_reset(self):
         with tempfile.TemporaryDirectory() as folder:

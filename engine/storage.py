@@ -27,10 +27,11 @@ class PlayerStore:
     A player's complete save is replaced in one SQLite transaction.
     """
 
-    def __init__(self, store, player_id):
+    def __init__(self, store, player_id, *, private_roster_path=None):
         if not isinstance(player_id, str) or not player_id:
             raise ValueError('Player ID is required.')
         self.store = store
+        self.private_roster_path = private_roster_path
         self.key = 'player:' + player_id
         if self.store.get(self.key) is None:
             self.reset()
@@ -46,7 +47,7 @@ class PlayerStore:
     def reset(self):
         from .excel import starting_roster
         from .season import new_season
-        roster = starting_roster(Path(self.store.path).parent)
+        roster = starting_roster(Path(self.store.path).parent, self.private_roster_path)
         self.store.put(self.key, {
             'roster': roster,
             'season': new_season(roster),
