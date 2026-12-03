@@ -167,107 +167,107 @@
     "opponents": [
       {
         "name": "Stora Tuna",
-        "level": 87,
+        "level": 88,
         "tier": "Favoritt"
       },
       {
         "name": "OK Linne",
-        "level": 86,
+        "level": 87,
         "tier": "Favoritt"
       },
       {
         "name": "Nydalen SK",
-        "level": 84,
+        "level": 85,
         "tier": "Utfordrer"
       },
       {
         "name": "IFK Göteborg",
-        "level": 83,
-        "tier": "Utfordrer"
-      },
-      {
-        "name": "Kalevan Rasti",
-        "level": 73,
-        "tier": "Middels"
-      },
-      {
-        "name": "Porsgrunn OL",
-        "level": 69,
-        "tier": "Middels"
-      },
-      {
-        "name": "Freidig",
-        "level": 63,
-        "tier": "Bredde"
-      },
-      {
-        "name": "Ås-NMBU",
-        "level": 58,
-        "tier": "Bredde"
-      },
-      {
-        "name": "Helsingin Suunnistajat",
-        "level": 85,
-        "tier": "Favoritt"
-      },
-      {
-        "name": "OK Ravinen",
         "level": 84,
         "tier": "Utfordrer"
       },
       {
-        "name": "Tyrving IL",
-        "level": 82,
-        "tier": "Utfordrer"
-      },
-      {
-        "name": "Halden SK",
-        "level": 80,
-        "tier": "Utfordrer"
-      },
-      {
-        "name": "Malungs OL Skogsmårdarna",
-        "level": 81,
-        "tier": "Utfordrer"
-      },
-      {
-        "name": "OK Denseln",
-        "level": 79,
-        "tier": "Utfordrer"
-      },
-      {
-        "name": "Kils OK",
-        "level": 76,
+        "name": "Kalevan Rasti",
+        "level": 74,
         "tier": "Middels"
       },
       {
-        "name": "IKHP",
-        "level": 75,
-        "tier": "Middels"
-      },
-      {
-        "name": "Vang OL",
+        "name": "Porsgrunn OL",
         "level": 70,
         "tier": "Middels"
       },
       {
-        "name": "Sturla",
-        "level": 67,
-        "tier": "Middels"
-      },
-      {
-        "name": "Wing OK",
+        "name": "Freidig",
         "level": 64,
         "tier": "Bredde"
       },
       {
+        "name": "Ås-NMBU",
+        "level": 59,
+        "tier": "Bredde"
+      },
+      {
+        "name": "Helsingin Suunnistajat",
+        "level": 86,
+        "tier": "Favoritt"
+      },
+      {
+        "name": "OK Ravinen",
+        "level": 85,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "Tyrving IL",
+        "level": 83,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "Halden SK",
+        "level": 81,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "Malungs OL Skogsmårdarna",
+        "level": 82,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "OK Denseln",
+        "level": 80,
+        "tier": "Utfordrer"
+      },
+      {
+        "name": "Kils OK",
+        "level": 77,
+        "tier": "Middels"
+      },
+      {
+        "name": "IKHP",
+        "level": 76,
+        "tier": "Middels"
+      },
+      {
+        "name": "Vang OL",
+        "level": 71,
+        "tier": "Middels"
+      },
+      {
+        "name": "Sturla",
+        "level": 68,
+        "tier": "Middels"
+      },
+      {
+        "name": "Wing OK",
+        "level": 65,
+        "tier": "Bredde"
+      },
+      {
         "name": "Nidarøst OL",
-        "level": 60,
+        "level": 61,
         "tier": "Bredde"
       },
       {
         "name": "Gävle OK",
-        "level": 78,
+        "level": 79,
         "tier": "Utfordrer"
       }
     ],
