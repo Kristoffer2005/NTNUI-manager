@@ -167,27 +167,27 @@
     "opponents": [
       {
         "name": "Stora Tuna",
-        "level": 88,
+        "level": 90,
         "tier": "Favoritt"
       },
       {
         "name": "OK Linne",
-        "level": 87,
+        "level": 88,
         "tier": "Favoritt"
       },
       {
         "name": "Nydalen SK",
-        "level": 85,
+        "level": 86,
         "tier": "Utfordrer"
       },
       {
         "name": "IFK Göteborg",
-        "level": 84,
+        "level": 85,
         "tier": "Utfordrer"
       },
       {
         "name": "Kalevan Rasti",
-        "level": 74,
+        "level": 83,
         "tier": "Middels"
       },
       {
@@ -212,22 +212,22 @@
       },
       {
         "name": "OK Ravinen",
-        "level": 85,
+        "level": 86,
         "tier": "Utfordrer"
       },
       {
         "name": "Tyrving IL",
-        "level": 83,
+        "level": 84,
         "tier": "Utfordrer"
       },
       {
         "name": "Halden SK",
-        "level": 81,
+        "level": 83,
         "tier": "Utfordrer"
       },
       {
         "name": "Malungs OL Skogsmårdarna",
-        "level": 82,
+        "level": 83,
         "tier": "Utfordrer"
       },
       {
@@ -267,7 +267,7 @@
       },
       {
         "name": "Gävle OK",
-        "level": 79,
+        "level": 75,
         "tier": "Utfordrer"
       }
     ],
