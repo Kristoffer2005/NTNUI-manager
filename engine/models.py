@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 SKILLS = ('running', 'technique', 'stability', 'relay', 'pressure', 'sprint', 'middle', 'long', 'night')
+FATIGUE_LIMITS = (-50, 100)
 
 @dataclass
 class Runner:
@@ -31,8 +32,9 @@ class Runner:
             raise ValueError('ID, navn og klasse er påkrevd.')
         for key in (*SKILLS, 'confidence', 'fatigue'):
             value = getattr(self, key)
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 100:
-                raise ValueError(f'{key} må være mellom 0 og 100.')
+            minimum, maximum = FATIGUE_LIMITS if key == 'fatigue' else (0, 100)
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not minimum <= value <= maximum:
+                raise ValueError(f'{key} må være mellom {minimum} og {maximum}.')
         if not isinstance(self.active, bool):
             raise ValueError('active må være true eller false.')
         if not isinstance(self.form, (int, float)) or not -15 <= self.form <= 15:

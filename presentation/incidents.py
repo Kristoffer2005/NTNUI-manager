@@ -20,7 +20,7 @@ def render_incident(get_season, action):
     event = incident['event']
     with ui.dialog().props('persistent no-esc-dismiss no-backdrop-dismiss') as dialog, ui.card().classes('w-full max-w-xl'):
         ui.label('Mellom uttaksløpene').classes('text-sm')
-        ui.label(event['title']).classes('text-2xl font-bold')
+        ui.label(incident_text(event['title'], incident)).classes('text-2xl font-bold')
         ui.label(incident['target_name']).classes('font-bold')
         ui.label(incident_text(event['text'], incident))
         for choice in event['choices']:
@@ -42,7 +42,7 @@ def render_incident(get_season, action):
 
 def render_incident_result(entry):
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-xl'):
-        ui.label(entry['event']['title']).classes('text-2xl font-bold')
+        ui.label(incident_text(entry['event']['title'], entry)).classes('text-2xl font-bold')
         ui.label(entry['target_name']).classes('font-bold')
         ui.label(incident_text(entry['result'], entry))
         def close():
@@ -59,6 +59,7 @@ def render_incident_history(season):
         with ui.expansion('Hendelser og valg').classes('w-full'):
             for entry in history:
                 choice = next(c for c in entry['event']['choices'] if c['id'] == entry['choice_id'])
-                ui.label(f"Etter løp {entry['after_trial']}: {entry['event']['title']} - {entry['target_name']}").classes('font-bold')
+                title = incident_text(entry['event']['title'], entry)
+                ui.label(f"Etter løp {entry['after_trial']}: {title} - {entry['target_name']}").classes('font-bold')
                 ui.label(incident_text(choice['label'], entry))
                 ui.label(incident_text(entry['result'], entry))

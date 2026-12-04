@@ -8,15 +8,15 @@ from nicegui import ui
 from nicegui.storage import Storage
 from nicegui.testing import user_simulation
 from engine import Store
+from engine.incidents import LIMITS, load_incidents
 from engine.trials import load_trials
 
 
-@pytest.mark.parametrize("pair_only", [False, True])
+@pytest.mark.parametrize('event_filter', [None, 'pair', 'linjeforening'])
 @pytest.mark.asyncio
-async def test_incident_popup_persists_and_applies_once(tmp_path, monkeypatch, caplog, pair_only):
-    if pair_only:
-        from engine.incidents import load_incidents
-        pool = [e for e in load_incidents() if e['target'] == 'pair']
+async def test_incident_popup_persists_and_applies_once(tmp_path, monkeypatch, caplog, event_filter):
+    if event_filter:
+        pool = [event for event in load_incidents() if event_filter in (event['id'], event['target'])]
         monkeypatch.setattr('engine.season.load_incidents', lambda: pool)
     monkeypatch.setenv('NTNUI_DATA_DIR',str(tmp_path))
     monkeypatch.setattr(Storage,'path',tmp_path/'nicegui')
@@ -38,8 +38,9 @@ async def test_incident_popup_persists_and_applies_once(tmp_path, monkeypatch, c
             incident=before['pending_incident']
             with user:
                 assert not next(iter(user.find(marker='next-event').elements)).enabled
-            await user.should_see(incident['event']['title'])
-            if pair_only:
+            title = incident['event']['title'].replace('{runner}', incident['target_name'])
+            await user.should_see(title)
+            if event_filter == 'pair':
                 assert len(set(incident['runner_ids'])) == 2
                 description = incident['event']['text']
                 for number, name in enumerate(incident['runner_names'], 1):
@@ -47,7 +48,7 @@ async def test_incident_popup_persists_and_applies_once(tmp_path, monkeypatch, c
                 await user.should_see(description)
             if index==0:
                 await user.open('/')
-                await user.should_see(incident['event']['title'])
+                await user.should_see(title)
                 assert state()['pending_incident']==incident
             with user:
                 dialog=next(e for e in user.client.elements.values() if isinstance(e,ui.dialog) and e.value)
@@ -59,6 +60,7 @@ async def test_incident_popup_persists_and_applies_once(tmp_path, monkeypatch, c
             await user.should_see(incident_text(choice['result'], incident))
             with user:
                 result_dialog = next(e for e in user.find(marker='incident-result').elements if e.value)
+                assert any(isinstance(e, ui.label) and e.text == title for e in result_dialog.descendants())
                 buttons = [e for e in result_dialog.descendants() if isinstance(e, ui.button)]
                 assert len(buttons) == 1
                 assert buttons[0].text == 'Lukk'
@@ -71,7 +73,7 @@ async def test_incident_popup_persists_and_applies_once(tmp_path, monkeypatch, c
             assert before['races']==after['races']
             for old,new in zip(before['runners'],after['runners']):
                 for key,delta in choice['effects'].items():
-                    lo,hi=(-15,15) if key=='form' else (0,100)
+                    lo, hi = LIMITS[key]
                     expected=round(max(lo,min(hi,old[key]+delta)),2) if old['id'] in incident['runner_ids'] else old[key]
                     assert new[key]==expected
             if index==0:

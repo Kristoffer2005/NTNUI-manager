@@ -24,7 +24,7 @@ def render_freidig(get_season, action, view_state):
         event = incident['event']
         with ui.card().props('flat bordered').classes('w-full gap-2').mark('freidig-incident'):
             ui.label('Valgfri hendelse før start').classes('text-sm text-gray-600')
-            ui.label(event['title']).classes('text-lg font-semibold')
+            ui.label(incident_text(event['title'], incident)).classes('text-lg font-semibold')
             if 'choice_id' in incident:
                 ui.label(incident_text(incident['result'], incident)).mark('freidig-incident-result')
                 return

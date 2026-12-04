@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from engine import examples, new_season, simulate_trial, performance, Store
 from engine.competition import ensure_event
-from engine.incidents import load_incidents, validate_incidents, pending_incident, draw_incident, resolve_incident
+from engine.competition_racing import profile_performance
+from engine.incidents import LIMITS, load_incidents, validate_incidents, pending_incident, draw_incident, resolve_incident
 
 class IncidentTests(unittest.TestCase):
     def choose(self, season):
@@ -70,6 +71,35 @@ class IncidentTests(unittest.TestCase):
         resolve_incident(season,2,definition['choices'][0]['id'])
         self.assertEqual((runner['form'],runner['fatigue'],runner['confidence']),(-15,0,0))
 
+    def test_azagrans_rev_builds_overskudd_for_trials_and_relay(self):
+        season = new_season(examples(), 2026)
+        relay = ensure_event(season)
+        rev = next(event for event in season['incident_pool'] if event['id'] == 'reven')
+        season['incident_pool'] = [rev]
+        simulate_trial(season)
+        incident = pending_incident(season)
+        [runner_id] = incident['runner_ids']
+        control = copy.deepcopy(season)
+        control['pending_incident'] = None
+        control['incident_pool'] = []
+
+        resolve_incident(season, incident['after_trial'], 'rev_4')
+        self.assertEqual(season['races'], control['races'])
+        self.assertEqual({runner['id']: runner['fatigue'] for runner in season['runners']},
+                         {runner['id']: -50 if runner['id'] == runner_id else 0 for runner in control['runners']})
+
+        before = next(row for row in simulate_trial(control)['results'] if row['id'] == runner_id)
+        after = next(row for row in simulate_trial(season)['results'] if row['id'] == runner_id)
+        self.assertEqual(before['seconds'] - after['seconds'], 36)
+
+        runner = next(runner for runner in relay['runners'] if runner['id'] == runner_id)
+        self.assertEqual(runner['fatigue'], -50)
+        leg = relay['config']['relays']['women']['legs'][0]
+        simulation = relay['config']['simulation']
+        baseline = profile_performance(dict(runner, fatigue=0), leg, simulation, 2026, 'relay-check')
+        boosted = profile_performance(runner, leg, simulation, 2026, 'relay-check')
+        self.assertLess(boosted['seconds'], baseline['seconds'])
+
     def test_team_excludes_inactive_and_other_clubs_and_repeats_when_exhausted(self):
         season=new_season(examples(),7)
         season['runners'][0]['active']=False
@@ -129,7 +159,7 @@ class IncidentTests(unittest.TestCase):
         for old,new in zip(before,a['runners']):
             if old['id'] in incident['runner_ids']:
                 for key,delta in choice['effects'].items():
-                    low,high=(-15,15) if key=='form' else (0,100)
+                    low, high = LIMITS[key]
                     self.assertEqual(new[key],round(max(low,min(high,old[key]+delta)),2))
             else:
                 self.assertEqual(old,new)

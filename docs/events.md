@@ -49,8 +49,9 @@ Effekter gjelder umiddelbart resten av sesongen. Tidligere resultater endres
 aldri. Hendelser kan endre løpsstyrke, sprintferdighet, o-teknikk og
 nattferdighet i sesongens øyeblikksbilde. Databasen for neste sesongs løperstall endres ikke.
 Ingen automatisk belastningsøkning, restitusjon eller tidsbegrensning er lagt til.
-Verdier avgrenses til form [-15,15], fatigue [0,100] og confidence, running, sprint, technique og night [0,100].
-Hvile ved fatigue 0 gir ingen ytterligere reduksjon.
+Verdier avgrenses til form [-15,15], fatigue [-50,100] og confidence, running, sprint, technique og night [0,100].
+Hvile kan senke fatigue under 0. Negative verdier betyr overskudd. Ved fatigue −50 gir formelen
+2 ekstra evnepoeng, tilsvarende 1,2 % av referansetiden før gulvet i tidsfaktoren.
 
 Eksisterende prestasjonsformel er beholdt:
 `evne += form + (confidence - 50) * 0.02 - fatigue * 0.04`.

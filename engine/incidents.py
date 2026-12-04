@@ -3,10 +3,11 @@ from copy import deepcopy
 import json
 from math import isfinite
 from pathlib import Path
+from .models import FATIGUE_LIMITS
 from .randomization import rng
 
 DEFAULT_INCIDENTS = Path(__file__).resolve().parent.parent / 'competitions' / 'events.json'
-LIMITS = {'form': (-15, 15), 'fatigue': (0, 100), 'confidence': (0, 100), 'running': (0, 100), 'sprint': (0, 100), 'technique': (0, 100), 'night': (0, 100)}
+LIMITS = {'form': (-15, 15), 'fatigue': FATIGUE_LIMITS, 'confidence': (0, 100), 'running': (0, 100), 'sprint': (0, 100), 'technique': (0, 100), 'night': (0, 100)}
 
 
 def validate_incidents(pool):
@@ -45,7 +46,9 @@ def validate_incidents(pool):
             if not isinstance(effects, dict) or not effects or set(effects) - LIMITS.keys():
                 raise ValueError('effects bruker bare form, fatigue, confidence, running, sprint, technique og night.')
             for key, value in effects.items():
-                if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or abs(value) > LIMITS[key][1] - LIMITS[key][0]:
+                minimum, maximum = LIMITS[key]
+                max_change = min(100, maximum - minimum)
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or abs(value) > max_change:
                     raise ValueError(f'Ugyldig effekt for {key}.')
     return deepcopy(pool)
 
@@ -126,7 +129,7 @@ def incident_runner_changes(runners, runner_ids, effects):
 def resolve_incident(season, after_trial, choice_id):
     """Apply once, clamp stats, and archive choice. Stale/double submissions fail.
 
-    Effects are additive points: form [-15,15], fatigue/confidence/running/sprint/technique/night [0,100].
+    Effects are additive points. Negative fatigue represents extra freshness.
     Existing race results stay unchanged. Unstarted relay snapshots receive the
     updated stats too, so future relay performance uses the same seasonal state.
     """

@@ -7,7 +7,7 @@ from pathlib import Path
 from zipfile import BadZipFile
 
 from .database import examples, validate_roster
-from .models import Runner
+from .models import FATIGUE_LIMITS, Runner
 
 COLUMNS = tuple(Runner.__dataclass_fields__)
 
@@ -15,7 +15,7 @@ COLUMNS = tuple(Runner.__dataclass_fields__)
 def read_roster_excel(path):
     """Read the Runners sheet. Blank optional cells use Runner defaults.
 
-    Skills/confidence/fatigue use 0..100; form uses -15..15.
+    Runner validates the allowed ranges for numeric columns.
     Formula cells are rejected so results do not depend on Excel's cached values.
     """
     from openpyxl import load_workbook
@@ -115,6 +115,7 @@ def create_roster_template(path):
         sheet.append([runner[column] for column in COLUMNS])
     sheet.freeze_panes = 'A2'
     sheet.auto_filter.ref = sheet.dimensions
+    bounds = {'form': (-15, 15), 'fatigue': FATIGUE_LIMITS}
     for index, column in enumerate(COLUMNS, 1):
         sheet.cell(1, index).font = Font(bold=True)
         sheet.column_dimensions[get_column_letter(index)].width = 24 if column == 'name' else 16
@@ -122,7 +123,8 @@ def create_roster_template(path):
             for row in range(2, sheet.max_row + 1):
                 sheet.cell(row, index).number_format = '@'
         if column not in ('id', 'name', 'category', 'club', 'active', 'kitchen'):
-            validation = DataValidation(type='decimal', operator='between', formula1=-15 if column == 'form' else 0, formula2=15 if column == 'form' else 100, allow_blank=True)
+            minimum, maximum = bounds.get(column, (0, 100))
+            validation = DataValidation(type='decimal', operator='between', formula1=minimum, formula2=maximum, allow_blank=True)
             validation.showErrorMessage = True
             validation.error = 'Verdien er utenfor tillatt intervall.'
             sheet.add_data_validation(validation)
@@ -135,7 +137,8 @@ def create_roster_template(path):
         'category: klasse, standard herre. club: klubb, standard NTNUI.',
         'active: TRUE/FALSE eller ja/nei. Tom celle betyr aktiv.',
         'running, technique, stability, relay, pressure, sprint, middle, long, night: 0-100, standard 70.',
-        'confidence: 0-100, standard 50. fatigue: 0-100, standard 0.',
+        'confidence: 0-100, standard 50.',
+        f'fatigue: {FATIGUE_LIMITS[0]} til {FATIGUE_LIMITS[1]}, standard 0. Negative verdier betyr overskudd.',
         'form: -15 til 15, standard 0. Sesongstart trekker egen form fra seed.',
         'Valgfrie tomme celler bruker standardverdier. Bruk verdier, ikke formler.',
         'Nye spill og nullstilling leser filen på nytt. Lagrede spill beholdes.',
