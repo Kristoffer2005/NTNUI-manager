@@ -114,12 +114,35 @@ def _render_selection(event, get_season, action, groups):
                                 clearable=True).props('outlined dense').classes('w-full').set_enabled(not started)
             controls.append(control)
             ui.label(f"{leg['km']} km · {leg['minutes']} min referansetid").classes('text-xs text-gray-600')
+
     def confirm_lineup():
-        confirm_freidig(get_season(), [control.value for control in controls])
-        ui.notify('Laguttaket er bekreftet.', type='positive')
+        client = confirm_button.client
+        selected_ids = [control.value for control in controls]
+        show_popup = False
+
+        def confirm():
+            nonlocal show_popup
+            season = get_season()
+            confirm_freidig(season, selected_ids)
+            relay = season['freidig']
+            show_popup = relay['kitchen'].casefold() == 'eldorado' and not any(
+                runner['id'] in selected_ids
+                and ' '.join(runner['name'].split()).casefold().replace('å', 'aa') == 'christoffer aanensen'
+                for runner in relay['runners']
+            )
+            ui.notify('Laguttaket er bekreftet.', type='positive')
+
+        action(confirm)
+        if show_popup:
+            with client, ui.dialog() as popup, ui.card().classes('w-full max-w-sm'):
+                ui.label('Eldorados julejakt').classes('text-2xl font-bold')
+                ui.label('Dette er det riktige uttaket ja')
+                ui.button('Lukk', on_click=popup.close).props('flat no-caps')
+            popup.on('hide', popup.delete)
+            popup.open()
 
     if not started:
-        ui.button('Bekreft laguttak', on_click=lambda: action(confirm_lineup)).props('unelevated no-caps')
+        confirm_button = ui.button('Bekreft laguttak', on_click=confirm_lineup).props('unelevated no-caps')
     if event['confirmed']:
         ui.label('Laguttaket er bekreftet.').props('role=status').classes(
             'w-full rounded-lg bg-green-100 px-3 py-2 text-sm font-semibold text-green-950'

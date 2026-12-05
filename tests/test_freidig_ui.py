@@ -1,10 +1,12 @@
 import asyncio
+from dataclasses import asdict
 from pathlib import Path
 import pytest
 from nicegui import ui
 from nicegui.storage import Storage
 from nicegui.testing import user_simulation
 from openpyxl import Workbook
+from engine import Runner
 from engine.incidents import load_incidents
 
 
@@ -85,3 +87,56 @@ async def test_kitchen_selection_race_and_resume(tmp_path, monkeypatch):
         user.find('replay-from-summary').click()
         await user.should_see('Veien til stafetten')
         await user.should_see('0/5')
+
+
+@pytest.mark.parametrize(('kitchen', 'name', 'include_runner', 'show_popup'), [
+    ('EldOrado', 'Christoffer Ånensen', False, True),
+    ('EldOrado', 'Christoffer Ånensen', True, False),
+    ('EldOrado', 'Christoffer Aanensen', True, False),
+    ('Fiktivt kjøkken', 'Christoffer Ånensen', False, False),
+])
+@pytest.mark.asyncio
+async def test_eldorado_lineup_popup(tmp_path, monkeypatch, kitchen, name, include_runner, show_popup):
+    roster = [
+        asdict(Runner(str(index), name if index == 0 else f'Fiktiv løper {index}', kitchen=kitchen))
+        for index in range(4)
+    ]
+    monkeypatch.setenv('NTNUI_DATA_DIR', str(tmp_path))
+    monkeypatch.setattr(Storage, 'path', tmp_path / 'nicegui')
+    monkeypatch.setattr('engine.excel.starting_roster', lambda *_: roster)
+    monkeypatch.setattr('engine.season.load_incidents', lambda: [])
+
+    async with user_simulation(main_file=Path(__file__).parents[1] / 'main.py') as user:
+        await user.open('/')
+        with user:
+            tab = next(element for element in user.client.elements.values()
+                       if isinstance(element, ui.tab) and element.props['name'] == 'Freidigstafetten')
+            tab.tabs.value = 'Freidigstafetten'
+            kitchen_select = next(element for element in user.find(ui.select).elements
+                                  if element.props.get('label') == 'Ditt o-kjøkken')
+            kitchen_select.value = kitchen
+        user.find('Velg o-kjøkken', kind=ui.button).click()
+        await user.should_see(f'Listen viser bare løpere fra «{kitchen}».')
+
+        user.find('Bekreft laguttak', kind=ui.button).click()
+        await user.should_see('Velg tre forskjellige aktive løpere fra ditt o-kjøkken.')
+        await user.should_not_see('Eldorados julejakt')
+
+        chosen = ('0', '1', '2') if include_runner else ('1', '2', '3')
+        with user:
+            for number, runner_id in enumerate(chosen, 1):
+                select = next(element for element in user.find(ui.select).elements
+                              if element.props.get('label') == f'Etappe {number}')
+                select.value = runner_id
+        user.find('Bekreft laguttak', kind=ui.button).click()
+        await user.should_see(marker='freidig-lineup-confirmed')
+        if show_popup:
+            await user.should_see('Eldorados julejakt')
+            await user.should_see('Dette er det riktige uttaket ja')
+            with user:
+                popup = next(element for element in user.client.elements.values()
+                             if isinstance(element, ui.dialog) and element.value)
+            user.find('Lukk', kind=ui.button).click()
+            assert not popup.value
+        else:
+            await user.should_not_see('Eldorados julejakt')
